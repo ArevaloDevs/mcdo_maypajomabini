@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | McDonald's Maypajo Mabini</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">M</span><span>Maypajo Mabini <b>Admin</b></span></a>
+  <nav><a href="index.html">Customer Site</a></nav>
+</header>
+<main class="admin-main">
+  <section id="loginPanel" class="admin-login">
+    <span class="eyebrow">STAFF ACCESS</span><h1>Admin Dashboard</h1>
+    <p>Manage booking requests and time-slot availability locally in this browser.</p>
+    <form id="loginForm">
+      <label>Admin Password<input type="password" id="adminPassword" required placeholder="Enter admin password"></label>
+      <button class="btn btn-primary">Sign In</button>
+      <div id="loginError" class="form-error"></div>
+    </form>
+    <small>Demo password is configured in <code>js/config.js</code>. Change it before deployment.</small>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="admin-title">
+      <div><span class="eyebrow">MAYPAJO MABINI</span><h1>Booking Dashboard</h1></div>
+      <button class="btn btn-light" id="logoutBtn">Log Out</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="admin-grid">
+      <section class="admin-card">
+        <div class="admin-card-head"><h2>Bookings</h2><div class="filters"><select id="filterStatus"><option value="">All Statuses</option><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select><select id="filterService"><option value="">All Services</option><option>Birthday Party</option><option>Business Meeting</option><option>Large Food Order</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+      </section>
+      <section class="admin-card">
+        <div class="admin-card-head"><h2>Availability</h2><button class="btn btn-primary small" id="addSlotBtn">Add Slot</button></div>
+        <p class="muted">Set capacity per date and time. A slot becomes full automatically when capacity is reached.</p>
+        <div id="slotsList"></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<div id="slotModal" class="modal hidden"><div class="modal-card">
+  <button class="modal-close" id="slotClose">×</button><h2>Add Time Slot</h2>
+  <form id="slotForm">
+    <label>Date<input type="date" id="slotDate" required></label>
+    <div class="field-grid"><label>Start<input type="time" id="slotStart" required></label><label>End<input type="time" id="slotEnd" required></label></div>
+    <label>Maximum Bookings<input type="number" id="slotCapacity" value="1" min="1" required></label>
+    <button class="btn btn-primary">Save Slot</button>
+  </form>
+</div></div>
+<script src="js/config.js"></script><script src="js/admin.js"></script>
+</body>
+</html>
